@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Atelier des Mots Doux — Lettres &amp; cartes romantiques à envoyer</title>
+    <!--OG-->
+    <meta name="description" content="Écrivez une lettre romantique, choisissez l'enveloppe, le sceau et la musique, puis envoyez un lien qui s'ouvre comme une vraie lettre.">
+    <meta name="theme-color" content="#1f0810">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/icon-192.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    
+    <!-- Google Fonts pour la calligraphie et l'élégance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=Great+Vibes&amp;family=Montserrat:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js" crossorigin="anonymous"></script>
+
+    <style>
+        /* Configuration des polices */
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .font-serif-elegant { font-family: 'Playfair Display', serif; }
+        .font-poetic { font-family: 'Cormorant Garamond', serif; }
+        .font-sans-clean { font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif; }
+
+        /* Arrière-plan romantique animé */
+        body {
+            background: radial-gradient(circle at 20% 20%, #3d1221 0%, #1f0810 50%, #120409 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Textures de papier pour la lettre */
+        .paper-parchemin {
+            background-color: #f7eedc;
+            background-image: 
+                radial-gradient(rgba(184, 149, 102, 0.15) 1px, transparent 0),
+                linear-gradient(to bottom right, rgba(255,255,255,0.6), rgba(212, 184, 140, 0.25));
+            background-size: 20px 20px, 100% 100%;
+            color: #3b2818;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 40px rgba(184, 149, 102, 0.2);
+        }
+
+        .paper-rose {
+            background-color: #fff2f4;
+            background-image: 
+                radial-gradient(rgba(225, 138, 158, 0.15) 1px, transparent 0),
+                linear-gradient(135deg, #fff5f7 0%, #fce3e8 100%);
+            background-size: 18px 18px, 100% 100%;
+            color: #4a1c28;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 40px rgba(235, 160, 178, 0.25);
+        }
+
+        .paper-nuit {
+            background-color: #131829;
+            background-image: 
+                radial-gradient(rgba(212, 175, 55, 0.25) 1px, transparent 0),
+                linear-gradient(135deg, #181f36 0%, #0d111f 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: #f5e6c8;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7), inset 0 0 40px rgba(212, 175, 55, 0.1);
+        }
+
+        .paper-ivoire {
+            background-color: #fdfbf7;
+            background-image: linear-gradient(to bottom, #ffffff 0%, #f6f0e4 100%);
+            color: #2c241d;
+            border: 2px solid #d4af37;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .paper-jardin {
+            background-color: #f2f7f2;
+            background-image: 
+                radial-gradient(rgba(74, 124, 89, 0.15) 1px, transparent 0),
+                linear-gradient(135deg, #f7fbf7 0%, #e1ede3 100%);
+            background-size: 20px 20px, 100% 100%;
+            color: #1e3525;
+            border: 1px solid rgba(74, 124, 89, 0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 35px rgba(74, 124, 89, 0.15);
+        }
+
+        /* Styles 3D de l'enveloppe */
+        .scene-3d {
+            perspective: 1400px;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 215px;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-wrapper {
+                width: 420px;
+                height: 275px;
+            }
+        }
+
+        /* Variante compacte pour le simulateur Mobile */
+        .sim-mobile-frame .envelope-wrapper {
+            width: 270px !important;
+            height: 185px !important;
+        }
+        .sim-mobile-frame .envelope-flap-left { border-top-width: 92px !important; border-bottom-width: 92px !important; border-left-width: 140px !important; }
+        .sim-mobile-frame .envelope-flap-right { border-top-width: 92px !important; border-bottom-width: 92px !important; border-right-width: 140px !important; }
+        .sim-mobile-frame .envelope-flap-bottom { border-left-width: 135px !important; border-right-width: 135px !important; border-bottom-width: 105px !important; }
+
+        .envelope-body {
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        /* Rabats de l'enveloppe */
+        .envelope-flap-left {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-top: 108px solid transparent;
+            border-bottom: 108px solid transparent;
+            border-left: 165px solid rgba(0, 0, 0, 0.08);
+            z-index: 12;
+            pointer-events: none;
+        }
+
+        .envelope-flap-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-top: 108px solid transparent;
+            border-bottom: 108px solid transparent;
+            border-right: 165px solid rgba(0, 0, 0, 0.12);
+            z-index: 12;
+            pointer-events: none;
+        }
+
+        .envelope-flap-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 122px solid rgba(255, 255, 255, 0.12);
+            z-index: 13;
+            pointer-events: none;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-flap-left { border-top-width: 138px; border-bottom-width: 138px; border-left-width: 215px; }
+            .envelope-flap-right { border-top-width: 138px; border-bottom-width: 138px; border-right-width: 215px; }
+            .envelope-flap-bottom { border-left-width: 210px; border-right-width: 210px; border-bottom-width: 155px; }
+        }
+
+        /* Rabat supérieur animé en 3D */
+        .envelope-flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 62%;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.4s;
+            z-index: 20;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.35));
+        }
+
+        .envelope-wrapper.opened .envelope-flap-top {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        /* Sceau de cire réaliste */
+        .wax-seal {
+            position: absolute;
+            top: 54%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            z-index: 30;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 8px 20px rgba(0,0,0,0.5),
+                inset 0 3px 6px rgba(255,255,255,0.45),
+                inset 0 -4px 8px rgba(0,0,0,0.45);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+            border: 3px dashed rgba(255, 255, 255, 0.25);
+        }
+
+        .wax-seal:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .wax-seal:active {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+
+        .envelope-wrapper.opened .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.4);
+            pointer-events: none;
+        }
+
+        /* Animation battement doux du sceau */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 8px 20px rgba(0,0,0,0.5), 0 0 0 0 rgba(244, 114, 182, 0.5); }
+            50% { box-shadow: 0 8px 25px rgba(0,0,0,0.6), 0 0 0 14px rgba(244, 114, 182, 0); }
+        }
+        .seal-pulse {
+            animation: pulseGlow 2.4s infinite;
+        }
+
+        /* Carte intérieure qui glisse hors de l'enveloppe */
+        .inner-card-preview {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88%;
+            height: 82%;
+            border-radius: 8px;
+            z-index: 8;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        }
+
+        .envelope-wrapper.opened .inner-card-preview {
+            transform: translateX(-50%) translateY(-130px);
+        }
+
+        /* Pétales flottants en arrière-plan */
+        .petal {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            10% { opacity: 0.75; }
+            90% { opacity: 0.75; }
+            100% {
+                transform: translateY(115vh) rotate(360deg) translateX(45px);
+                opacity: 0;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+        ::-webkit-scrollbar-thumb { background: rgba(244, 114, 182, 0.4); border-radius: 10px; }
+
+        :focus-visible { outline: 2px solid #fcd34d; outline-offset: 2px; }
+        .recipient-mode #creator-view, .recipient-mode #site-footer, .recipient-mode #back-btn,
+        .in-experience #site-footer { display: none !important; }
+        .recipient-mode #letter-stage { padding-bottom: 7rem; }
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+            .petal { display: none; }
+        }
+    </style>
+<link rel="stylesheet" href="/assets/styles.css"></head>
+<body class="font-sans-clean text-rose-50 antialiased selection:bg-rose-500 selection:text-white">
+
+    <!-- Conteneur des pétales/étincelles flottants -->
+    <div id="petals-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"></div></div>
+
+    <!-- Notification Toast (Remplace alert()) -->
+    <div id="toast" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-rose-950/95 border border-rose-400/40 text-rose-100 px-5 py-3 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-3 transition-all duration-300 pointer-events-none opacity-100 translate-y-0">
+        <i id="toast-icon" class="fa-solid fa-heart text-rose-400"></i>
+        <span id="toast-message" class="text-sm font-medium"></span>
+    </div>
+
+    <!-- Élément Audio pour la musique importée depuis le téléphone -->
+    <audio id="custom-audio-player" loop="" preload="auto"></audio>
+
+    <!-- ========================================== -->
+    <!-- VUE 1 : CRÉATEUR, GALERIE & SIMULATION     -->
+    <!-- ========================================== -->
+    <div id="creator-view" class="relative z-10 max-w-7xl mx-auto px-4 py-6 sm:py-8 transition-opacity duration-500">
+        
+        <!-- En-tête -->
+        <header class="text-center mb-6 sm:mb-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200 text-xs tracking-widest uppercase mb-2">
+                <i class="fa-solid fa-feather-pointed text-rose-400"></i>
+                <span>Atelier de Création &amp; Studio de Simulation</span>
+            </div>
+            <h1 class="font-script text-5xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-200 to-amber-200 drop-shadow-sm py-1">
+                L'Atelier des Mots Doux
+            </h1>
+            <p class="text-rose-200/80 text-sm max-w-2xl mx-auto mt-1 font-light">
+                Choisissez un modèle préconçu, personnalisez votre lettre et votre musique, puis testez l'expérience d'ouverture en direct avant l'envoi.
+            </p>
+            <div class="mt-4 flex items-center justify-center">
+                <button type="button" onclick="openMyCards()" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-rose-100 text-xs font-medium transition">
+                    <i class="fa-solid fa-envelope-open-text text-amber-300"></i>
+                    <span>Mes lettres envoyées</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ======================================================== -->
+        <!-- SECTION 0 : GALERIE DE MODÈLES PRÉCONÇUS (TEMPLATES)     -->
+        <!-- ======================================================== -->
+        <section class="mb-8 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-4 sm:p-6 shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="text-xs uppercase tracking-widest text-amber-300 font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-swatchbook"></i> Galerie de Modèles Romantiques
+                    </h2>
+                    <p class="text-xs text-rose-200/70 mt-0.5">Sélectionnez un thème pour configurer automatiquement l'enveloppe, le papier, le sceau, les particules et un texte d'inspiration.</p>
+                </div>
+                <span id="active-template-badge" class="self-start sm:self-center text-xs px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200">
+                    Modèle : Lettre d'Amour Éternelle
+                </span>
+            </div>
+
+            <!-- Cartes des modèles (défilement horizontal fluide sur mobile, grille 5 colonnes sur grand écran) -->
+            <div id="template-gallery" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                <button type="button" onclick="applyTemplate('eternal-love')" class="template-card group text-left rounded-2xl p-3 border transition-all duration-300 relative overflow-hidden border-amber-300 bg-white/15 ring-2 ring-amber-300/40 shadow-lg">
+                    
+                    <!-- Miniature visuelle de l'enveloppe & sceau -->
+                    <div class="h-20 rounded-xl bg-gradient-to-br from-[#881337] to-[#4c0519] mb-2.5 relative flex items-center justify-center overflow-hidden border border-white/10">
+                        <div class="w-16 h-11 rounded bg-white/10 border border-white/20 relative flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center text-[9px] text-amber-100 shadow" style="background-color: #b91c1c">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-1.5 right-1.5 text-[11px]">🌹</span>
+                    </div>
+
+                    <p class="text-xs font-semibold text-rose-50 truncate">Lettre d'Amour Éternelle</p>
+                    <p class="text-[10px] text-amber-200/80 mt-0.5 truncate">Pourpre &amp; Or</p>
+                </button>
+                
+                <button type="button" onclick="applyTemplate('romantic-wishes')" class="template-card group text-left rounded-2xl p-3 border transition-all duration-300 relative overflow-hidden border-white/10 bg-black/25 hover:bg-white/10 hover:border-white/25">
+                    
+                    <!-- Miniature visuelle de l'enveloppe & sceau -->
+                    <div class="h-20 rounded-xl bg-gradient-to-br from-[#be185d] to-[#831843] mb-2.5 relative flex items-center justify-center overflow-hidden border border-white/10">
+                        <div class="w-16 h-11 rounded bg-white/10 border border-white/20 relative flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center text-[9px] text-amber-100 shadow" style="background-color: #db2777">
+                                <i class="fa-solid fa-infinity"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-1.5 right-1.5 text-[11px]">🌸</span>
+                    </div>
+
+                    <p class="text-xs font-semibold text-rose-50 truncate">Vœux Romantiques</p>
+                    <p class="text-[10px] text-amber-200/80 mt-0.5 truncate">Rose &amp; Perle</p>
+                </button>
+                
+                <button type="button" onclick="applyTemplate('starry-night')" class="template-card group text-left rounded-2xl p-3 border transition-all duration-300 relative overflow-hidden border-white/10 bg-black/25 hover:bg-white/10 hover:border-white/25">
+                    
+                    <!-- Miniature visuelle de l'enveloppe & sceau -->
+                    <div class="h-20 rounded-xl bg-gradient-to-br from-[#1e1b4b] to-[#0f172a] mb-2.5 relative flex items-center justify-center overflow-hidden border border-white/10">
+                        <div class="w-16 h-11 rounded bg-white/10 border border-white/20 relative flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center text-[9px] text-amber-100 shadow" style="background-color: #475569">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-1.5 right-1.5 text-[11px]">✨</span>
+                    </div>
+
+                    <p class="text-xs font-semibold text-rose-50 truncate">Nuit Étoilée</p>
+                    <p class="text-[10px] text-amber-200/80 mt-0.5 truncate">Bleu Minuit &amp; Argent</p>
+                </button>
+                
+                <button type="button" onclick="applyTemplate('vintage-parchment')" class="template-card group text-left rounded-2xl p-3 border transition-all duration-300 relative overflow-hidden border-white/10 bg-black/25 hover:bg-white/10 hover:border-white/25">
+                    
+                    <!-- Miniature visuelle de l'enveloppe & sceau -->
+                    <div class="h-20 rounded-xl bg-gradient-to-br from-[#78350f] to-[#451a03] mb-2.5 relative flex items-center justify-center overflow-hidden border border-white/10">
+                        <div class="w-16 h-11 rounded bg-white/10 border border-white/20 relative flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center text-[9px] text-amber-100 shadow" style="background-color: #d97706">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-1.5 right-1.5 text-[11px]">🍂</span>
+                    </div>
+
+                    <p class="text-xs font-semibold text-rose-50 truncate">Parchemin Vintage</p>
+                    <p class="text-[10px] text-amber-200/80 mt-0.5 truncate">Sépia &amp; Cire Dorée</p>
+                </button>
+                
+                <button type="button" onclick="applyTemplate('secret-garden')" class="template-card group text-left rounded-2xl p-3 border transition-all duration-300 relative overflow-hidden border-white/10 bg-black/25 hover:bg-white/10 hover:border-white/25">
+                    
+                    <!-- Miniature visuelle de l'enveloppe & sceau -->
+                    <div class="h-20 rounded-xl bg-gradient-to-br from-[#14532d] to-[#052e16] mb-2.5 relative flex items-center justify-center overflow-hidden border border-white/10">
+                        <div class="w-16 h-11 rounded bg-white/10 border border-white/20 relative flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center text-[9px] text-amber-100 shadow" style="background-color: #d97706">
+                                <i class="fa-solid fa-infinity"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-1.5 right-1.5 text-[11px]">🌿</span>
+                    </div>
+
+                    <p class="text-xs font-semibold text-rose-50 truncate">Jardin Secret</p>
+                    <p class="text-[10px] text-amber-200/80 mt-0.5 truncate">Sauge &amp; Floral</p>
+                </button>
+                </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- GRILLE PRINCIPALE : ÉDITEUR (GAUCHE) & SIMULATEUR (DROITE)-->
+        <!-- ======================================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+            
+            <!-- COLONNE GAUCHE : FORMULAIRE & PERSONNALISATION (6 colonnes) -->
+            <div class="lg:col-span-6 space-y-5 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-5 sm:p-7 shadow-2xl">
+                
+                <!-- 1. Destinataire & Expéditeur -->
+                <div>
+                    <h2 class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-heart"></i> 1. Les cœurs concernés
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs text-rose-200/80 mb-1">Pour qui ? (Destinataire)</label>
+                            <input type="text" id="input-recipient" value="Mon Amour" placeholder="Ex: Mon cœur, Léa, Thomas..." class="w-full bg-black/30 border border-rose-300/25 rounded-xl px-3.5 py-2.5 text-sm text-rose-50 placeholder-rose-300/40 focus:outline-none focus:border-rose-400 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-rose-200/80 mb-1">De la part de... (Signature)</label>
+                            <input type="text" id="input-sender" value="Celui qui t'aime" placeholder="Ton prénom ou surnom..." class="w-full bg-black/30 border border-rose-300/25 rounded-xl px-3.5 py-2.5 text-sm text-rose-50 placeholder-rose-300/40 focus:outline-none focus:border-rose-400 transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Occasion & Calligraphie -->
+                <div>
+                    <h2 class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold mb-2.5 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> 2. Occasion &amp; Calligraphie
+                    </h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                        <button type="button" onclick="setOccasion('Lettre d\'Amour')" class="occasion-btn active px-2.5 py-2 rounded-xl text-xs font-medium border border-rose-400 bg-rose-500/30 text-white transition">
+                            ❤️ Amour
+                        </button>
+                        <button type="button" onclick="setOccasion('Carte de Vœux')" class="occasion-btn px-2.5 py-2 rounded-xl text-xs font-medium border border-white/15 bg-black/20 text-rose-200 hover:bg-white/10 transition">
+                            ✨ Vœux
+                        </button>
+                        <button type="button" onclick="setOccasion('Joyeux Anniversaire')" class="occasion-btn px-2.5 py-2 rounded-xl text-xs font-medium border border-white/15 bg-black/20 text-rose-200 hover:bg-white/10 transition">
+                            🎂 Anniversaire
+                        </button>
+                        <button type="button" onclick="setOccasion('Juste pour toi')" class="occasion-btn px-2.5 py-2 rounded-xl text-xs font-medium border border-white/15 bg-black/20 text-rose-200 hover:bg-white/10 transition">
+                            🌹 Pensée douce
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-font="font-poetic" onclick="setFont('font-poetic')" class="font-btn active font-poetic text-base px-2.5 py-1.5 rounded-xl border border-amber-300/60 bg-amber-500/20 text-amber-100 transition">
+                            Poétique
+                        </button>
+                        <button type="button" data-font="font-script" onclick="setFont('font-script')" class="font-btn font-script text-lg px-2.5 py-1.5 rounded-xl border border-white/15 bg-black/20 text-rose-200 hover:bg-white/10 transition">
+                            Calligraphie
+                        </button>
+                        <button type="button" data-font="font-serif-elegant" onclick="setFont('font-serif-elegant')" class="font-btn font-serif-elegant text-sm px-2.5 py-1.5 rounded-xl border border-white/15 bg-black/20 text-rose-200 hover:bg-white/10 transition">
+                            Classique
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Message romantique -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-pen-nib"></i> 3. Vos mots doux
+                        </label>
+                        <button type="button" onclick="generateInspiration()" class="text-xs bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/30 px-3 py-1 rounded-full transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-sparkles"></i> Inspirez-moi
+                        </button>
+                    </div>
+                    <textarea id="input-message" rows="4" placeholder="Écrivez ici tout ce que votre cœur ressent..." class="w-full bg-black/30 border border-rose-300/25 rounded-2xl p-3.5 text-sm text-rose-50 placeholder-rose-300/40 focus:outline-none focus:border-rose-400 transition leading-relaxed">Depuis que tu es entré(e) dans ma vie, chaque instant a pris une couleur plus douce et plus lumineuse. Tu es mon refuge, mon sourire du matin et ma plus belle pensée du soir. Je t'aime infiniment.</textarea>
+                </div>
+
+                <!-- 4. Couleurs, Papier & Sceau (Personnalisation fine) -->
+                <div class="bg-black/25 border border-white/10 rounded-2xl p-4 space-y-3.5">
+                    <h2 class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-palette"></i> 4. Finitions : Enveloppe, Papier &amp; Sceau
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Couleur enveloppe -->
+                        <div>
+                            <label class="block text-[11px] text-rose-200/75 mb-1.5">Couleur de l'enveloppe</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-env="#881337" onclick="setEnvelopeColor('#881337', '#9f1239')" class="env-color-btn w-7 h-7 rounded-full bg-[#881337] ring-2 ring-offset-2 ring-offset-[#1f0810] ring-amber-300 transition" title="Bordeaux Royal"></button>
+                                <button type="button" data-env="#be185d" onclick="setEnvelopeColor('#be185d', '#db2777')" class="env-color-btn w-7 h-7 rounded-full bg-[#be185d] opacity-75 hover:opacity-100 transition" title="Rose Passion"></button>
+                                <button type="button" data-env="#1e1b4b" onclick="setEnvelopeColor('#1e1b4b', '#312e81')" class="env-color-btn w-7 h-7 rounded-full bg-[#1e1b4b] opacity-75 hover:opacity-100 transition" title="Bleu Minuit"></button>
+                                <button type="button" data-env="#78350f" onclick="setEnvelopeColor('#78350f', '#92400e')" class="env-color-btn w-7 h-7 rounded-full bg-[#78350f] opacity-75 hover:opacity-100 transition" title="Cuivre &amp; Sepia"></button>
+                                <button type="button" data-env="#14532d" onclick="setEnvelopeColor('#14532d', '#166534')" class="env-color-btn w-7 h-7 rounded-full bg-[#14532d] opacity-75 hover:opacity-100 transition" title="Vert Jardin"></button>
+                            </div>
+                        </div>
+
+                        <!-- Sceau de cire -->
+                        <div>
+                            <label class="block text-[11px] text-rose-200/75 mb-1.5">Sceau de cire</label>
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex gap-1.5">
+                                    <button type="button" data-seal="#b91c1c" onclick="setSealColor('#b91c1c')" class="seal-color-btn w-6 h-6 rounded-full bg-[#b91c1c] ring-2 ring-white transition"></button>
+                                    <button type="button" data-seal="#d97706" onclick="setSealColor('#d97706')" class="seal-color-btn w-6 h-6 rounded-full bg-[#d97706] opacity-75 hover:opacity-100 transition"></button>
+                                    <button type="button" data-seal="#db2777" onclick="setSealColor('#db2777')" class="seal-color-btn w-6 h-6 rounded-full bg-[#db2777] opacity-75 hover:opacity-100 transition"></button>
+                                    <button type="button" data-seal="#475569" onclick="setSealColor('#475569')" class="seal-color-btn w-6 h-6 rounded-full bg-[#475569] opacity-75 hover:opacity-100 transition"></button>
+                                </div>
+                                <div class="flex gap-1">
+                                    <button type="button" data-icon="fa-heart" onclick="setSealIcon('fa-heart')" class="seal-icon-btn active w-7 h-7 rounded-lg bg-rose-500/30 border border-rose-400 text-white text-xs flex items-center justify-center"><i class="fa-solid fa-heart"></i></button>
+                                    <button type="button" data-icon="fa-infinity" onclick="setSealIcon('fa-infinity')" class="seal-icon-btn w-7 h-7 rounded-lg bg-black/20 border border-white/15 text-rose-200 text-xs flex items-center justify-center"><i class="fa-solid fa-infinity"></i></button>
+                                    <button type="button" data-icon="fa-star" onclick="setSealIcon('fa-star')" class="seal-icon-btn w-7 h-7 rounded-lg bg-black/20 border border-white/15 text-rose-200 text-xs flex items-center justify-center"><i class="fa-solid fa-star"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Papier intérieur -->
+                    <div>
+                        <label class="block text-[11px] text-rose-200/75 mb-1.5">Texture du papier</label>
+                        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+                            <button type="button" data-paper="paper-rose" onclick="setPaper('paper-rose')" class="paper-btn active px-2 py-1.5 rounded-lg text-[11px] border border-rose-400 bg-rose-500/30 text-white transition">🌸 Rose</button>
+                            <button type="button" data-paper="paper-parchemin" onclick="setPaper('paper-parchemin')" class="paper-btn px-2 py-1.5 rounded-lg text-[11px] border border-white/15 bg-black/20 text-rose-200 hover:bg-white/10 transition">📜 Parchemin</button>
+                            <button type="button" data-paper="paper-ivoire" onclick="setPaper('paper-ivoire')" class="paper-btn px-2 py-1.5 rounded-lg text-[11px] border border-white/15 bg-black/20 text-rose-200 hover:bg-white/10 transition">✨ Ivoire</button>
+                            <button type="button" data-paper="paper-nuit" onclick="setPaper('paper-nuit')" class="paper-btn px-2 py-1.5 rounded-lg text-[11px] border border-white/15 bg-black/20 text-rose-200 hover:bg-white/10 transition">🌙 Nuit</button>
+                            <button type="button" data-paper="paper-jardin" onclick="setPaper('paper-jardin')" class="paper-btn px-2 py-1.5 rounded-lg text-[11px] border border-white/15 bg-black/20 text-rose-200 hover:bg-white/10 transition">🌿 Jardin</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Ambiance sonore & Musique depuis le téléphone -->
+                <div class="bg-gradient-to-br from-rose-950/60 to-black/40 border border-rose-400/25 rounded-2xl p-4">
+                    <h2 class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold mb-2.5 flex items-center gap-2">
+                        <i class="fa-solid fa-music"></i> 5. Musique &amp; Effets Sonores
+                    </h2>
+                    
+                    <!-- Option A : Charger depuis le téléphone -->
+                    <div class="mb-3">
+                        <label for="audio-upload" class="cursor-pointer flex items-center justify-between gap-2.5 w-full bg-rose-500/20 hover:bg-rose-500/30 border border-dashed border-rose-300/50 rounded-xl p-3 transition group">
+                            <div class="flex items-center gap-2.5 overflow-hidden">
+                                <div class="w-9 h-9 rounded-full bg-rose-500/30 flex items-center justify-center shrink-0 text-rose-200 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                </div>
+                                <div class="truncate">
+                                    <p id="audio-file-label" class="text-xs sm:text-sm font-medium text-rose-100 truncate">
+                                        Importer une chanson depuis mon téléphone...
+                                    </p>
+                                    <p class="text-[11px] text-rose-300/70">MP3, M4A, WAV (Avec fondu doux à l'ouverture)</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1.5 bg-rose-500 text-white text-xs font-medium rounded-lg shrink-0 shadow">
+                                Choisir
+                            </span>
+                        </label>
+                        <input type="file" id="audio-upload" accept="audio/*" class="hidden">
+                    </div>
+
+                    <!-- Option B : Mélodies romantiques intégrées -->
+                    <div class="grid grid-cols-3 gap-2 mb-3">
+                        <button type="button" data-music="musicbox" onclick="selectPresetMusic('musicbox')" class="music-btn active flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs border border-rose-400 bg-rose-500/30 text-white transition">
+                            <i class="fa-solid fa-compact-disc"></i> Boîte à musique
+                        </button>
+                        <button type="button" data-music="piano" onclick="selectPresetMusic('piano')" class="music-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs border border-white/15 bg-black/20 text-rose-200 hover:bg-white/10 transition">
+                            <i class="fa-solid fa-cloud-rain"></i> Piano doux
+                        </button>
+                        <button type="button" data-music="harp" onclick="selectPresetMusic('harp')" class="music-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs border border-white/15 bg-black/20 text-rose-200 hover:bg-white/10 transition">
+                            <i class="fa-solid fa-star"></i> Harpe Étoilée
+                        </button>
+                    </div>
+
+                    <!-- Options audio (Bruitage + Fondu) -->
+                    <div class="pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-200/80">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="toggle-sfx" checked="" class="accent-rose-500 rounded">
+                            <span>Son cire &amp; papier</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="toggle-fadein" checked="" class="accent-rose-500 rounded">
+                            <span>Fondu musical doux</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- COLONNE DROITE : ESPACE DE SIMULATION & APERÇU EN DIRECT   -->
+            <!-- ========================================================== -->
+            <div class="lg:col-span-6 space-y-4 lg:sticky lg:top-6">
+                
+                <div class="bg-white/5 backdrop-blur-xl border border-white/15 rounded-3xl p-4 sm:p-6 shadow-2xl">
+                    
+                    <!-- En-tête du studio de simulation -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <h2 class="text-xs uppercase tracking-widest text-amber-300 font-semibold">
+                                Studio de Simulation &amp; Aperçu
+                            </h2>
+                        </div>
+
+                        <!-- Sélecteur de mode d'aperçu : Enveloppe 3D vs Aperçu Rapide Lettre -->
+                        <div class="flex items-center bg-black/40 p-1 rounded-xl border border-white/10">
+                            <button type="button" id="tab-sim-envelope" onclick="switchStudioMode('envelope')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500 text-white shadow transition">
+                                <i class="fa-solid fa-envelope mr-1"></i> Enveloppe 3D
+                            </button>
+                            <button type="button" id="tab-sim-letter" onclick="switchStudioMode('letter')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-200/80 hover:text-white transition">
+                                <i class="fa-solid fa-file-lines mr-1"></i> Aperçu Lettre
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Barre de contrôle de la simulation (Mobile/Desktop + Rejouer) -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-black/30 px-3 py-2 rounded-2xl border border-white/10">
+                        <!-- Bascule Mobile / Desktop -->
+                        <div class="flex items-center gap-1">
+                            <button type="button" id="viewport-desktop-btn" onclick="setStudioViewport('desktop')" class="px-2.5 py-1 rounded-lg text-xs bg-white/15 text-amber-200 font-medium transition" title="Vue Ordinateur">
+                                <i class="fa-solid fa-desktop mr-1"></i> Grand écran
+                            </button>
+                            <button type="button" id="viewport-mobile-btn" onclick="setStudioViewport('mobile')" class="px-2.5 py-1 rounded-lg text-xs text-rose-200/70 hover:text-white transition" title="Vue Téléphone">
+                                <i class="fa-solid fa-mobile-screen mr-1"></i> Téléphone
+                            </button>
+                        </div>
+
+                        <!-- Boutons d'action de simulation -->
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="sim-action-btn" onclick="triggerStudioSimulation()" class="px-3 py-1 rounded-lg text-xs font-semibold bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 hover:opacity-95 transition flex items-center gap-1.5 shadow">
+                                <i class="fa-solid fa-play"></i>
+                                <span id="sim-action-label">Simuler l'ouverture</span>
+                            </button>
+                            <button type="button" id="sim-audio-stop-btn" onclick="stopRomanticMusic()" class="hidden px-2.5 py-1 rounded-lg text-xs bg-rose-950 border border-rose-400/40 text-rose-200 hover:bg-rose-900 transition" title="Couper le son">
+                                <i class="fa-solid fa-volume-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SCÈNE INTERACTIVE DE SIMULATION EN DIRECT -->
+                    <div class="relative flex items-center justify-center min-h-[380px] sm:min-h-[430px] rounded-2xl bg-gradient-to-b from-black/50 via-[#240a14]/70 to-black/60 border border-white/10 overflow-hidden p-4">
+                        
+                        <!-- Conteneur adaptatif (Desktop plein cadre ou Cadre Smartphone) -->
+                        <div id="studio-viewport-container" class="w-full transition-all duration-500 flex flex-col items-center justify-center">
+                            
+                            <!-- VUE STUDIO A : SIMULATION DE L'ENVELOPPE 3D -->
+                            <div id="studio-envelope-stage" class="flex flex-col items-center justify-center w-full py-4">
+                                <p id="studio-tap-hint" class="text-xs text-rose-200/80 mb-5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hand-pointer text-amber-300"></i> Cliquez sur le sceau ou sur « Simuler l'ouverture »
+                                </p>
+
+                                <div class="scene-3d">
+                                    <div id="studio-envelope-3d" class="envelope-wrapper">
+                                        <!-- Corps arrière -->
+                                        <div id="studio-env-back" class="envelope-body" style="background-color: #881337;">
+                                            <!-- Carte intérieure qui glisse -->
+                                            <div id="studio-env-inner-preview" class="inner-card-preview paper-rose p-3 flex flex-col items-center justify-center text-center">
+                                                <span class="text-[10px] uppercase tracking-widest opacity-60">Pour toi</span>
+                                                <p id="studio-preview-mini-name" class="font-script text-xl mt-0.5">Mon Amour</p>
+                                            </div>
+                                            
+                                            <div class="envelope-flap-left"></div>
+                                            <div class="envelope-flap-right"></div>
+                                            <div class="envelope-flap-bottom"></div>
+
+                                            <!-- Destinataire sur l'enveloppe -->
+                                            <div class="absolute bottom-4 inset-x-0 text-center z-20 pointer-events-none px-3">
+                                                <span class="text-[9px] uppercase tracking-[0.22em] text-amber-200/80 block">À l'attention de</span>
+                                                <p id="studio-envelope-recipient" class="font-script text-2xl sm:text-3xl text-amber-100 drop-shadow truncate">Mon Amour</p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Rabat supérieur 3D -->
+                                        <div id="studio-env-top-flap" class="envelope-flap-top" style="background-color: #9f1239;"></div>
+
+                                        <!-- Sceau de cire -->
+                                        <button type="button" id="studio-wax-seal" onclick="triggerStudioSimulation()" class="wax-seal seal-pulse" style="background-color: #b91c1c;" aria-label="Simuler l'ouverture">
+                                            <i id="studio-wax-icon" class="fa-solid fa-heart text-xl text-amber-200/90 drop-shadow"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- VUE STUDIO B : APERÇU DIRECT DE LA LETTRE DÉPLIÉE -->
+                            <div id="studio-letter-stage" class="hidden w-full max-w-md mx-auto transition-all duration-500">
+                                <div id="studio-letter-paper" class="paper-rose rounded-2xl p-5 sm:p-7 relative overflow-hidden shadow-2xl">
+                                    <div class="text-center mb-3">
+                                        <span id="studio-letter-occasion" class="inline-block text-[10px] uppercase tracking-[0.22em] opacity-70 border-b border-current pb-0.5">Lettre d'Amour</span>
+                                    </div>
+
+                                    <h3 id="studio-letter-salutation" class="font-script text-3xl sm:text-4xl mb-3">Mon Amour,</h3>
+
+                                    <div id="studio-letter-body" class="font-poetic text-base sm:text-lg leading-relaxed whitespace-pre-line mb-5 max-h-52 overflow-y-auto pr-1">Depuis que tu es entré(e) dans ma vie, chaque instant a pris une couleur plus douce et plus lumineuse. Tu es mon refuge, mon sourire du matin et ma plus belle pensée du soir. Je t'aime infiniment.</div>
+
+                                    <div class="pt-3 border-t border-current/15 flex items-end justify-between gap-2">
+                                        <span id="studio-letter-date" class="text-[10px] opacity-60 italic">8 décembre 2026</span>
+                                        <div class="text-right">
+                                            <span class="text-[9px] uppercase tracking-widest opacity-60 block">Avec tout mon amour,</span>
+                                            <p id="studio-letter-signature" class="font-script text-2xl sm:text-3xl">Celui qui t'aime</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Confidentialité & surprise -->
+                    <div class="mt-4 rounded-2xl border border-white/10 bg-black/20 p-4">
+                        <h2 class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold mb-1 flex items-center gap-2"><i class="fa-solid fa-lock"></i> Confidentialité &amp; surprise</h2>
+                        <p class="text-[11px] text-rose-200/70 mb-3">Facultatif. Ces options s'appliquent au lien court enregistré sur nos serveurs.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="block text-[11px] text-rose-200/80">Mot de passe
+                                <input type="password" id="opt-password" maxlength="64" autocomplete="new-password" placeholder="Aucun" class="mt-1 w-full bg-black/30 border border-rose-300/25 rounded-xl px-3 py-2 text-sm text-rose-50 placeholder-rose-300/40 focus:outline-none focus:border-rose-400">
+                            </label>
+                            <label class="block text-[11px] text-rose-200/80">À ouvrir à partir du
+                                <input type="datetime-local" id="opt-unlock" class="mt-1 w-full bg-black/30 border border-rose-300/25 rounded-xl px-3 py-2 text-sm text-rose-50 focus:outline-none focus:border-rose-400">
+                            </label>
+                            <label class="block text-[11px] text-rose-200/80">Disparaît après
+                                <select id="opt-expiry" class="mt-1 w-full bg-black/30 border border-rose-300/25 rounded-xl px-3 py-2 text-sm text-rose-50 focus:outline-none focus:border-rose-400">
+                                    <option value="" class="text-black">Jamais</option>
+                                    <option value="7" class="text-black">7 jours</option>
+                                    <option value="30" class="text-black">30 jours</option>
+                                    <option value="90" class="text-black">90 jours</option>
+                                    <option value="365" class="text-black">1 an</option>
+                                </select>
+                            </label>
+                        </div>
+                        <input type="text" id="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+                    </div>
+
+                    <!-- Boutons finaux : Mode Réception Plein Écran, Sauvegarde Cloud Supabase & Lien Magique -->
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" onclick="launchEnvelopeExperience()" class="py-3.5 px-3 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-600 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-semibold text-xs shadow-[0_8px_25px_rgba(244,63,94,0.4)] transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-expand"></i>
+                            <span>Aperçu plein écran</span>
+                        </button>
+
+                        <button type="button" id="save-cloud-btn" onclick="saveAndShareCard()" class="py-3.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-rose-100 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-share-nodes text-amber-300"></i>
+                            <span id="save-cloud-label">Créer le lien &amp; Envoyer</span>
+                        </button>
+
+                        <button type="button" onclick="openMyCards()" class="py-3.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-rose-100 font-semibold text-xs transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-envelope-open-text text-amber-300"></i>
+                            <span>Suivi de mes lettres</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- MODALE SUPABASE : CONFIGURATION, SCHÉMA SQL & VERCEL       -->
+    <footer id="site-footer" class="relative z-10 text-center text-[11px] text-rose-200/60 py-8 px-4">
+        Fait avec ❤️ pour les mots qu'on n'ose pas dire · <a href="/mentions" class="underline hover:text-white">Mentions légales &amp; confidentialité</a>
+    </footer>
+
+    <!-- MODALE : LETTRE PRÊTE -->
+    <div id="share-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="share-title">
+        <div class="bg-[#1c0912] border border-rose-300/25 rounded-3xl max-w-md w-full p-6 shadow-2xl my-auto text-rose-50">
+            <div class="flex items-start justify-between mb-2">
+                <h3 id="share-title" class="font-script text-4xl text-amber-200">Votre lettre est prête</h3>
+                <button type="button" onclick="closeModal('share-modal')" aria-label="Fermer" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-rose-200"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-rose-200/80 mb-3">Envoyez ce lien : il s'ouvre directement sur l'enveloppe scellée.</p>
+            <input id="share-link" readonly onclick="this.select()" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-400">
+            <div class="grid grid-cols-3 gap-2 mt-3">
+                <button type="button" onclick="copyText(byId('share-link').value)" class="py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs text-rose-100 transition text-center"><i class="fa-regular fa-copy mr-1"></i>Copier</button>
+                <a id="share-wa" target="_blank" rel="noopener" href="#" class="py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs text-rose-100 transition text-center"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</a>
+                <button type="button" id="share-native" onclick="shareNative()" class="py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs text-rose-100 transition text-center"><i class="fa-solid fa-share-nodes mr-1"></i>Partager</button>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10">
+                <p class="text-xs text-amber-200 font-semibold mb-1"><i class="fa-solid fa-lock mr-1"></i>Lien de suivi privé</p>
+                <p class="text-[11px] text-rose-200/70 mb-2">Gardez-le pour voir quand la lettre est ouverte ou la supprimer, depuis n'importe quel appareil. Ne l'envoyez pas au destinataire.</p>
+                <input id="share-manage" readonly onclick="this.select()" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-400">
+                <button type="button" onclick="copyText(byId('share-manage').value,'Lien de suivi copié 🔒')" class="mt-2 w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs text-rose-100 transition text-center">Copier le lien de suivi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE : MES LETTRES -->
+    <div id="cards-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="cards-title">
+        <div class="bg-[#1c0912] border border-rose-300/25 rounded-3xl max-w-lg w-full p-6 shadow-2xl my-auto text-rose-50">
+            <div class="flex items-start justify-between mb-1">
+                <h3 id="cards-title" class="font-script text-4xl text-amber-200">Mes lettres</h3>
+                <button type="button" onclick="closeModal('cards-modal')" aria-label="Fermer" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-rose-200"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-[11px] text-rose-200/70 mb-3">Suivi des lettres créées sur cet appareil : ouverture, nombre de vues, suppression.</p>
+            <div id="cards-list" class="space-y-2"></div>
+        </div>
+    </div>
+
+    <!-- ÉCRAN D'ÉTAT DESTINATAIRE (protégée, verrouillée, introuvable) -->
+    <div id="notice-view" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-[#1f0810]/95 backdrop-blur-md">
+        <div id="notice-icon" class="text-5xl mb-4" aria-hidden="true">💌</div>
+        <h2 id="notice-title" class="font-script text-4xl sm:text-5xl text-amber-200 mb-2"></h2>
+        <p id="notice-text" class="text-sm text-rose-200/80 max-w-sm mb-5"></p>
+        <div id="notice-pw" class="hidden w-full max-w-xs space-y-3">
+            <input id="notice-pw-input" type="password" maxlength="64" autocomplete="off" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')submitPassword()" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-400">
+            <button type="button" onclick="submitPassword()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-white text-xs font-semibold">Ouvrir la lettre</button>
+        </div>
+        <a href="/" class="mt-6 text-xs text-amber-200 underline">Écrire ma propre lettre</a>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- VUE 2 : EXPÉRIENCE D'OUVERTURE EN PLEIN ÉCRAN (DESTINATAIRE)-->
+    <!-- ========================================================== -->
+    <div id="experience-view" class="hidden fixed inset-0 z-30 flex flex-col items-center justify-center p-4 overflow-y-auto bg-black/40 backdrop-blur-sm">
+        
+        <!-- Barre supérieure discrète (Contrôle audio & Retour) -->
+        <div class="fixed top-4 left-4 right-4 z-40 flex items-center justify-between max-w-3xl mx-auto">
+            <button type="button" id="back-btn" onclick="returnToEditor()" class="px-4 py-2 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md border border-white/15 text-rose-100 text-xs flex items-center gap-2 transition">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Retour à l'atelier</span>
+            </button>
+
+            <button type="button" id="audio-toggle-btn" onclick="toggleAudioPlayback()" class="hidden px-4 py-2 rounded-full bg-rose-950/80 hover:bg-rose-900/90 backdrop-blur-md border border-rose-400/30 text-rose-100 text-xs flex items-center gap-2 transition shadow-lg">
+                <i id="audio-toggle-icon" class="fa-solid fa-volume-high text-amber-300 animate-pulse"></i>
+                <span id="audio-status-text">Musique en cours</span>
+            </button>
+        </div>
+
+        <div id="recipient-cta" class="hidden fixed bottom-4 inset-x-0 z-40 flex flex-col items-center gap-1.5 pointer-events-none">
+            <a href="/" class="pointer-events-auto px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white text-xs font-semibold shadow-lg"><i class="fa-solid fa-feather-pointed mr-1"></i> Écrire ma propre lettre</a>
+            <a href="/mentions" class="pointer-events-auto text-[10px] text-rose-200/60 underline">Mentions légales</a>
+        </div>
+
+        <!-- ÉTAPE A : L'ENVELOPPE SCELLÉE EN 3D -->
+        <div id="envelope-stage" class="flex flex-col items-center justify-center my-auto transition-all duration-700">
+            
+            <p id="tap-instruction" class="text-rose-200/90 text-sm sm:text-base mb-8 tracking-wide animate-bounce text-center font-light">
+                <i class="fa-solid fa-sparkles text-amber-300 mr-1"></i> Touchez le sceau de cire pour ouvrir votre lettre...
+            </p>
+
+            <div class="scene-3d">
+                <div id="envelope-3d" class="envelope-wrapper">
+                    <!-- Corps arrière de l'enveloppe -->
+                    <div id="env-back" class="envelope-body" style="background-color: #881337;">
+                        <!-- Aperçu de la carte qui glisse vers le haut -->
+                        <div id="env-inner-preview" class="inner-card-preview paper-rose p-4 flex flex-col items-center justify-center text-center">
+                            <span class="text-xs uppercase tracking-widest opacity-60">Pour toi</span>
+                            <p id="preview-mini-name" class="font-script text-2xl mt-1">Mon Amour</p>
+                        </div>
+                        
+                        <!-- Rabats géométriques -->
+                        <div class="envelope-flap-left"></div>
+                        <div class="envelope-flap-right"></div>
+                        <div class="envelope-flap-bottom"></div>
+
+                        <!-- Calligraphie sur le devant de l'enveloppe -->
+                        <div class="absolute bottom-5 inset-x-0 text-center z-20 pointer-events-none px-4">
+                            <span class="text-[10px] uppercase tracking-[0.25em] text-amber-200/80 block mb-0.5">À l'attention de</span>
+                            <p id="envelope-recipient-display" class="font-script text-3xl sm:text-4xl text-amber-100 drop-shadow">
+                                Mon Amour
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Rabat supérieur qui s'ouvre en 3D -->
+                    <div id="env-top-flap" class="envelope-flap-top" style="background-color: #9f1239;"></div>
+
+                    <!-- Sceau de cire cliquable -->
+                    <button type="button" id="wax-seal-btn" onclick="openEnvelopeAnimation()" class="wax-seal seal-pulse" style="background-color: #b91c1c;" aria-label="Ouvrir l'enveloppe">
+                        <i id="wax-seal-icon" class="fa-solid fa-heart text-2xl text-amber-200/90 drop-shadow"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTAPE B : LA LETTRE DÉPLIÉE EN PLEIN ÉCRAN -->
+        <div id="letter-stage" class="hidden w-full max-w-xl my-auto pt-14 pb-8 px-2 sm:px-0 transform scale-95 opacity-0 transition-all duration-700">
+            <div id="letter-paper" class="paper-rose rounded-2xl sm:rounded-3xl p-7 sm:p-12 relative overflow-hidden">
+                
+                <!-- Ornement supérieur -->
+                <div class="text-center mb-6">
+                    <span id="letter-occasion-badge" class="inline-block text-[11px] uppercase tracking-[0.25em] opacity-70 border-b border-current pb-1">
+                        Lettre d'Amour
+                    </span>
+                </div>
+
+                <!-- Salutation -->
+                <h2 id="letter-salutation" class="font-script text-4xl sm:text-5xl mb-6">
+                    Mon Amour,
+                </h2>
+
+                <!-- Corps du message -->
+                <div id="letter-body" class="font-poetic text-xl sm:text-2xl leading-relaxed whitespace-pre-line mb-8">
+                    Depuis que tu es entré(e) dans ma vie...
+                </div>
+
+                <!-- Signature & Date -->
+                <div class="pt-4 border-t border-current/15 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <span id="letter-date" class="text-xs opacity-60 italic"></span>
+                    <div class="text-right">
+                        <span class="text-xs uppercase tracking-widest opacity-60 block mb-1">Avec tout mon amour,</span>
+                        <p id="letter-signature" class="font-script text-3xl sm:text-4xl">
+                            Celui qui t'aime
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Petit cœur décoratif en bas -->
+                <div class="mt-8 text-center opacity-50">
+                    <i class="fa-solid fa-heart text-sm"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LOGIQUE JAVASCRIPT, MODÈLES & SIMULATION   -->
+    <!-- ========================================== -->
+    <script>
+        // ==========================================
+        // CONFIGURATION & CLIENT SUPABASE
+        // ==========================================
+        const SB_URL = "https://tmivbeatuetzgfjzekpk.supabase.co";
+        const SB_KEY = "sb_publishable_8-16X-1OeETNlJu0pmLeOw_eHMSytmV"; // clé publique : sans danger dans le navigateur (la sécurité est dans le SQL)
+        const MAX_AUDIO_BYTES = 5 * 1024 * 1024;
+        const AUDIO_EXT = ['mp3', 'm4a', 'aac', 'wav', 'ogg', 'webm', 'opus', 'mp4'];
+        const AUDIO_PUBLIC_PREFIX = SB_URL + "/storage/v1/object/public/card-audio/";
+
+        let supabaseClient = null;
+        let currentSharedSlug = null;
+        let recipientMode = false;
+        let pendingSlug = null;
+
+        const byId = (id) => document.getElementById(id);
+        function el(tag, cls, text) {
+            const e = document.createElement(tag);
+            if (cls) e.className = cls;
+            if (text != null) e.textContent = text;
+            return e;
+        }
+
+        function initSupabase() {
+            try {
+                if (window.supabase) {
+                    supabaseClient = window.supabase.createClient(SB_URL, SB_KEY, {
+                        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+                    });
+                }
+            } catch (e) { console.warn("Supabase indisponible", e); }
+        }
+
+        function openModal(id) { byId(id).classList.remove('hidden'); }
+        function closeModal(id) { byId(id).classList.add('hidden'); }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') ['share-modal', 'cards-modal'].forEach(closeModal);
+        });
+
+        async function copyText(text, okMsg) {
+            try { await navigator.clipboard.writeText(text); }
+            catch (e) {
+                const t = document.createElement('textarea');
+                t.value = text; document.body.appendChild(t); t.select();
+                try { document.execCommand('copy'); } catch (_) {}
+                t.remove();
+            }
+            showToast(okMsg || "Lien copié ❤️", "fa-check");
+        }
+
+        function audioExt(file) { return ((file.name.split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '')); }
+        function validAudioFile(file) {
+            if (file.size > MAX_AUDIO_BYTES) return false;
+            return /^audio\//.test(file.type) || AUDIO_EXT.includes(audioExt(file));
+        }
+
+        // ==========================================
+        // VALIDATION DES DONNÉES REÇUES (liens & serveur)
+        // ==========================================
+        const OK_FONT = ['font-poetic', 'font-script', 'font-serif-elegant'];
+        const OK_PAPER = ['paper-rose', 'paper-parchemin', 'paper-ivoire', 'paper-nuit', 'paper-jardin'];
+        const OK_ICON = ['fa-heart', 'fa-infinity', 'fa-star'];
+        const OK_MUSIC = ['musicbox', 'piano', 'harp', 'custom'];
+        const hex = (v, d) => (/^#[0-9a-f]{6}$/i.test(v || '') ? v : d);
+        const txt = (v, max, d) => (typeof v === 'string' && v.trim() ? v.slice(0, max) : d);
+
+        function sanitizeCard(d) {
+            const audioUrl = typeof d.custom_audio_url === 'string' && d.custom_audio_url.startsWith(AUDIO_PUBLIC_PREFIX) ? d.custom_audio_url : null;
+            const parts = Array.isArray(d.particles) ? d.particles.filter(p => typeof p === 'string' && p.length <= 8).slice(0, 8) : [];
+            let music = OK_MUSIC.includes(d.music_type) ? d.music_type : 'musicbox';
+            if (music === 'custom' && !audioUrl) music = 'musicbox';
+            return {
+                recipient: txt(d.recipient, 60, "Mon Amour"), sender: txt(d.sender, 60, "Quelqu'un qui t'aime"),
+                message: txt(d.message, 5000, "Je pense fort à toi..."), occasion: txt(d.occasion, 40, "Lettre d'Amour"),
+                font: OK_FONT.includes(d.font) ? d.font : 'font-poetic',
+                paperClass: OK_PAPER.includes(d.paper_class) ? d.paper_class : 'paper-rose',
+                sealIcon: OK_ICON.includes(d.seal_icon) ? d.seal_icon : 'fa-heart',
+                envColor: hex(d.env_color, '#881337'), envFlapColor: hex(d.env_flap_color, '#9f1239'), sealColor: hex(d.seal_color, '#b91c1c'),
+                music, audioUrl, particles: parts.length ? parts : ['🌹', '❤️', '✨', '🌸'],
+                sfx: d.sfx_enabled !== false, fade: d.fade_in_enabled !== false, templateId: txt(d.template_id, 40, 'eternal-love')
+            };
+        }
+
+        function applyCardData(raw) {
+            const c = sanitizeCard(raw);
+            byId('input-recipient').value = c.recipient;
+            byId('input-sender').value = c.sender;
+            byId('input-message').value = c.message;
+            byId('toggle-sfx').checked = c.sfx;
+            byId('toggle-fadein').checked = c.fade;
+            Object.assign(cardState, {
+                templateId: c.templateId, occasion: c.occasion, font: c.font, envColor: c.envColor, envFlapColor: c.envFlapColor,
+                paperClass: c.paperClass, sealColor: c.sealColor, sealIcon: c.sealIcon, musicType: c.music,
+                sfxEnabled: c.sfx, fadeInEnabled: c.fade, particles: c.particles
+            });
+            if (c.audioUrl) { cardState.customAudioUrl = c.audioUrl; customAudioEl.src = c.audioUrl; }
+            createFloatingPetals(c.particles);
+        }
+
+        // Catalogue des modèles préconçus
+        const TEMPLATES = [
+            {
+                id: 'eternal-love',
+                name: "Lettre d'Amour Éternelle",
+                tag: "Pourpre & Or",
+                occasion: "Lettre d'Amour",
+                font: "font-poetic",
+                envColor: "#881337",
+                envFlapColor: "#9f1239",
+                paperClass: "paper-rose",
+                sealColor: "#b91c1c",
+                sealIcon: "fa-heart",
+                musicType: "musicbox",
+                particles: ['🌹', '❤️', '✨', '🌸'],
+                previewBg: "from-[#881337] to-[#4c0519]",
+                defaultMsg: "Depuis que tu es entré(e) dans ma vie, chaque instant a pris une couleur plus douce et plus lumineuse. Tu es mon refuge, mon sourire du matin et ma plus belle pensée du soir. Je t'aime infiniment."
+            },
+            {
+                id: 'romantic-wishes',
+                name: "Vœux Romantiques",
+                tag: "Rose & Perle",
+                occasion: "Carte de Vœux",
+                font: "font-script",
+                envColor: "#be185d",
+                envFlapColor: "#db2777",
+                paperClass: "paper-ivoire",
+                sealColor: "#db2777",
+                sealIcon: "fa-infinity",
+                musicType: "harp",
+                particles: ['🌸', '🤍', '✨', '🌷'],
+                previewBg: "from-[#be185d] to-[#831843]",
+                defaultMsg: "Pour cette nouvelle page qui s'ouvre devant nous, je ne formule qu'un seul vœu : continuer à marcher main dans la main avec toi, rire de tout et t'aimer chaque jour un peu plus fort."
+            },
+            {
+                id: 'starry-night',
+                name: "Nuit Étoilée",
+                tag: "Bleu Minuit & Argent",
+                occasion: "Juste pour toi",
+                font: "font-poetic",
+                envColor: "#1e1b4b",
+                envFlapColor: "#312e81",
+                paperClass: "paper-nuit",
+                sealColor: "#475569",
+                sealIcon: "fa-star",
+                musicType: "piano",
+                particles: ['✨', '⭐', '🌙', '💫'],
+                previewBg: "from-[#1e1b4b] to-[#0f172a]",
+                defaultMsg: "Sous le ciel étoilé, mes pensées s'envolent toujours vers toi. Même dans le silence de la nuit, ton souvenir illumine mon cœur comme la plus brillante des étoiles."
+            },
+            {
+                id: 'vintage-parchment',
+                name: "Parchemin Vintage",
+                tag: "Sépia & Cire Dorée",
+                occasion: "Lettre d'Amour",
+                font: "font-serif-elegant",
+                envColor: "#78350f",
+                envFlapColor: "#92400e",
+                paperClass: "paper-parchemin",
+                sealColor: "#d97706",
+                sealIcon: "fa-heart",
+                musicType: "piano",
+                particles: ['🍂', '✨', '🕯️', '📜'],
+                previewBg: "from-[#78350f] to-[#451a03]",
+                defaultMsg: "À l'ancienne, avec des mots gravés sur le papier comme ils le sont dans mon âme : tu es la plus belle rencontre de mon existence, mon trésor le plus précieux."
+            },
+            {
+                id: 'secret-garden',
+                name: "Jardin Secret",
+                tag: "Sauge & Floral",
+                occasion: "Joyeux Anniversaire",
+                font: "font-poetic",
+                envColor: "#14532d",
+                envFlapColor: "#166534",
+                paperClass: "paper-jardin",
+                sealColor: "#d97706",
+                sealIcon: "fa-infinity",
+                musicType: "harp",
+                particles: ['🌿', '🌸', '🍃', '✨'],
+                previewBg: "from-[#14532d] to-[#052e16]",
+                defaultMsg: "Dans le jardin secret de mon cœur, notre amour fleurit à chaque saison. Joyeux anniversaire à la personne merveilleuse qui rend ma vie si douce et si belle."
+            }
+        ];
+
+        // État global de la carte
+        const cardState = {
+            templateId: 'eternal-love',
+            recipient: "Mon Amour",
+            sender: "Celui qui t'aime",
+            occasion: "Lettre d'Amour",
+            font: "font-poetic",
+            message: "",
+            envColor: "#881337",
+            envFlapColor: "#9f1239",
+            paperClass: "paper-rose",
+            sealColor: "#b91c1c",
+            sealIcon: "fa-heart",
+            musicType: "musicbox", // 'custom', 'musicbox', 'piano', 'harp'
+            customAudioUrl: null,
+            customAudioFile: null,
+            customAudioName: "",
+            sfxEnabled: true,
+            fadeInEnabled: true,
+            particles: ['🌹', '❤️', '✨', '🌸']
+        };
+
+        // État du Studio de Simulation
+        let studioMode = 'envelope'; // 'envelope' ou 'letter'
+        let studioSimOpened = false;
+        let studioSimTimeout = null;
+
+        // Citations poétiques d'inspiration
+        const romanticQuotes = [
+            "Si je devais recommencer ma vie, je te choisirais toi, sans hésiter, dans chaque univers et à chaque instant. Tu es ma plus belle évidence.",
+            "Il y a des milliards de personnes sur cette Terre, mais mon cœur ne bat vraiment que lorsque ton regard croise le mien. Je t'aime plus que les mots ne pourront jamais l'écrire.",
+            "Avec toi, le temps suspend son vol. Merci d'être mon soleil les jours de pluie, mon calme dans la tempête et mon plus grand bonheur au quotidien.",
+            "Chaque battement de mon cœur murmure ton prénom. Tu n'es pas seulement l'amour de ma vie, tu es ma vie tout entière.",
+            "Je voulais simplement te rappeler à quel point tu es précieux(se) à mes yeux. Aimer et être aimé(e) par toi est le plus beau cadeau que l'existence m'ait offert."
+        ];
+
+        // Contexte Web Audio API pour bruitages et musiques romantiques intégrées
+        let audioCtx = null;
+        let synthInterval = null;
+        let isAudioPlaying = false;
+        const customAudioEl = document.getElementById('custom-audio-player');
+
+        // Initialisation au chargement de la page
+        window.addEventListener('DOMContentLoaded', async () => {
+            initSupabase();
+            renderTemplateGallery();
+            createFloatingPetals(cardState.particles);
+            bindLiveStudioInputs();
+            updateLiveStudioPreview();
+            await loadSharedCardFromUrl();
+
+            // Gestion de l'importation d'un fichier audio depuis le téléphone
+            document.getElementById('audio-upload').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file && !validAudioFile(file)) { e.target.value = ''; showToast("Musique refusée : format audio uniquement, 5 Mo maximum.", "fa-circle-exclamation"); return; }
+                if (file) {
+                    if (cardState.customAudioUrl) {
+                        URL.revokeObjectURL(cardState.customAudioUrl);
+                    }
+                    cardState.customAudioUrl = URL.createObjectURL(file);
+                    cardState.customAudioFile = file;
+                    cardState.customAudioName = file.name;
+                    cardState.musicType = 'custom';
+                    customAudioEl.src = cardState.customAudioUrl;
+
+                    document.getElementById('audio-file-label').textContent = `🎵 ${file.name}`;
+                    document.querySelectorAll('.music-btn').forEach(btn => {
+                        btn.classList.remove('active', 'border-rose-400', 'bg-rose-500/30', 'text-white');
+                        btn.classList.add('border-white/15', 'bg-black/20', 'text-rose-200');
+                    });
+                    showToast("Musique importée ! Testez-la dans le simulateur 🎵", "fa-music");
+                }
+            });
+        });
+
+        // ==========================================
+        // GALERIE DE MODÈLES (RENDER & APPLICATION)
+        // ==========================================
+        function renderTemplateGallery() {
+            const container = document.getElementById('template-gallery');
+            container.innerHTML = TEMPLATES.map(tpl => {
+                const isActive = tpl.id === cardState.templateId;
+                return `
+                <button type="button" onclick="applyTemplate('${tpl.id}')"
+                    class="template-card group text-left rounded-2xl p-3 border transition-all duration-300 relative overflow-hidden ${isActive ? 'border-amber-300 bg-white/15 ring-2 ring-amber-300/40 shadow-lg' : 'border-white/10 bg-black/25 hover:bg-white/10 hover:border-white/25'}">
+                    
+                    <!-- Miniature visuelle de l'enveloppe & sceau -->
+                    <div class="h-20 rounded-xl bg-gradient-to-br ${tpl.previewBg} mb-2.5 relative flex items-center justify-center overflow-hidden border border-white/10">
+                        <div class="w-16 h-11 rounded bg-white/10 border border-white/20 relative flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center text-[9px] text-amber-100 shadow" style="background-color: ${tpl.sealColor}">
+                                <i class="fa-solid ${tpl.sealIcon}"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-1.5 right-1.5 text-[11px]">${tpl.particles[0]}</span>
+                    </div>
+
+                    <p class="text-xs font-semibold text-rose-50 truncate">${tpl.name}</p>
+                    <p class="text-[10px] text-amber-200/80 mt-0.5 truncate">${tpl.tag}</p>
+                </button>
+                `;
+            }).join('');
+        }
+
+        function applyTemplate(templateId) {
+            const tpl = TEMPLATES.find(t => t.id === templateId);
+            if (!tpl) return;
+
+            cardState.templateId = tpl.id;
+            cardState.occasion = tpl.occasion;
+            cardState.font = tpl.font;
+            cardState.envColor = tpl.envColor;
+            cardState.envFlapColor = tpl.envFlapColor;
+            cardState.paperClass = tpl.paperClass;
+            cardState.sealColor = tpl.sealColor;
+            cardState.sealIcon = tpl.sealIcon;
+            cardState.particles = tpl.particles;
+
+            // Ne pas écraser une musique personnalisée déjà importée depuis le téléphone
+            if (cardState.musicType !== 'custom') {
+                cardState.musicType = tpl.musicType;
+            }
+
+            // Mettre à jour le message et les contrôles UI
+            document.getElementById('input-message').value = tpl.defaultMsg;
+            document.getElementById('active-template-badge').textContent = `Modèle : ${tpl.name}`;
+
+            syncControlsWithState();
+            renderTemplateGallery();
+            createFloatingPetals(tpl.particles);
+            resetStudioEnvelope();
+            updateLiveStudioPreview();
+            showToast(`Modèle « ${tpl.name} » appliqué ✨`, "fa-wand-magic-sparkles");
+        }
+
+        function syncControlsWithState() {
+            // Occasion
+            document.querySelectorAll('.occasion-btn').forEach(btn => {
+                const match = btn.textContent.includes(cardState.occasion.split(' ')[0]) || btn.textContent.includes(cardState.occasion.split(' ')[1]);
+                btn.classList.toggle('active', match);
+                btn.classList.toggle('border-rose-400', match);
+                btn.classList.toggle('bg-rose-500/30', match);
+                btn.classList.toggle('text-white', match);
+                btn.classList.toggle('border-white/15', !match);
+                btn.classList.toggle('bg-black/20', !match);
+                btn.classList.toggle('text-rose-200', !match);
+            });
+
+            // Police
+            document.querySelectorAll('.font-btn').forEach(btn => {
+                const match = btn.dataset.font === cardState.font;
+                btn.classList.toggle('active', match);
+                btn.classList.toggle('border-amber-300/60', match);
+                btn.classList.toggle('bg-amber-500/20', match);
+                btn.classList.toggle('text-amber-100', match);
+                btn.classList.toggle('border-white/15', !match);
+                btn.classList.toggle('bg-black/20', !match);
+                btn.classList.toggle('text-rose-200', !match);
+            });
+
+            // Papier
+            document.querySelectorAll('.paper-btn').forEach(btn => {
+                const match = btn.dataset.paper === cardState.paperClass;
+                btn.classList.toggle('active', match);
+                btn.classList.toggle('border-rose-400', match);
+                btn.classList.toggle('bg-rose-500/30', match);
+                btn.classList.toggle('text-white', match);
+                btn.classList.toggle('border-white/15', !match);
+                btn.classList.toggle('bg-black/20', !match);
+                btn.classList.toggle('text-rose-200', !match);
+            });
+
+            // Couleur enveloppe
+            document.querySelectorAll('.env-color-btn').forEach(btn => {
+                const match = btn.dataset.env === cardState.envColor;
+                btn.classList.toggle('ring-2', match);
+                btn.classList.toggle('ring-offset-2', match);
+                btn.classList.toggle('ring-offset-[#1f0810]', match);
+                btn.classList.toggle('ring-amber-300', match);
+                btn.classList.toggle('opacity-75', !match);
+            });
+
+            // Couleur & Icône sceau
+            document.querySelectorAll('.seal-color-btn').forEach(btn => {
+                const match = btn.dataset.seal === cardState.sealColor;
+                btn.classList.toggle('ring-2', match);
+                btn.classList.toggle('ring-white', match);
+                btn.classList.toggle('opacity-75', !match);
+            });
+            document.querySelectorAll('.seal-icon-btn').forEach(btn => {
+                const match = btn.dataset.icon === cardState.sealIcon;
+                btn.classList.toggle('active', match);
+                btn.classList.toggle('bg-rose-500/30', match);
+                btn.classList.toggle('border-rose-400', match);
+                btn.classList.toggle('text-white', match);
+                btn.classList.toggle('bg-black/20', !match);
+                btn.classList.toggle('border-white/15', !match);
+                btn.classList.toggle('text-rose-200', !match);
+            });
+
+            // Musique prédéfinie
+            if (cardState.musicType !== 'custom') {
+                document.querySelectorAll('.music-btn').forEach(btn => {
+                    const match = btn.dataset.music === cardState.musicType;
+                    btn.classList.toggle('active', match);
+                    btn.classList.toggle('border-rose-400', match);
+                    btn.classList.toggle('bg-rose-500/30', match);
+                    btn.classList.toggle('text-white', match);
+                    btn.classList.toggle('border-white/15', !match);
+                    btn.classList.toggle('bg-black/20', !match);
+                    btn.classList.toggle('text-rose-200', !match);
+                });
+            }
+        }
+
+        // Génération des pétales/étincelles flottants
+        function createFloatingPetals(symbols = ['🌸', '✨', '❤️', '🥀']) {
+            const container = document.getElementById('petals-container');
+            container.innerHTML = '';
+            for (let i = 0; i < 18; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal text-sm sm:text-base select-none';
+                petal.textContent = symbols[i % symbols.length];
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.animationDuration = `${8 + Math.random() * 10}s`;
+                petal.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(petal);
+            }
+        }
+
+        // Afficher une notification élégante
+        function showToast(msg, icon = "fa-heart") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').className = `fa-solid ${icon} text-rose-400`;
+            toast.classList.remove('opacity-0', 'translate-y-[-20px]');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-20px]');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3200);
+        }
+
+        // ==========================================
+        // STUDIO DE SIMULATION & APERÇU EN DIRECT
+        // ==========================================
+        function bindLiveStudioInputs() {
+            ['input-recipient', 'input-sender', 'input-message'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateLiveStudioPreview);
+            });
+            document.getElementById('toggle-sfx').addEventListener('change', updateLiveStudioPreview);
+            document.getElementById('toggle-fadein').addEventListener('change', updateLiveStudioPreview);
+        }
+
+        function updateLiveStudioPreview() {
+            syncFormToState();
+
+            // Mise à jour de l'enveloppe du studio
+            document.getElementById('studio-env-back').style.backgroundColor = cardState.envColor;
+            document.getElementById('studio-env-top-flap').style.backgroundColor = cardState.envFlapColor;
+            document.getElementById('studio-wax-seal').style.backgroundColor = cardState.sealColor;
+            document.getElementById('studio-wax-icon').className = `fa-solid ${cardState.sealIcon} text-xl text-amber-200/90 drop-shadow`;
+
+            document.getElementById('studio-envelope-recipient').textContent = cardState.recipient;
+            document.getElementById('studio-preview-mini-name').textContent = cardState.recipient;
+            document.getElementById('studio-env-inner-preview').className = `inner-card-preview ${cardState.paperClass} p-3 flex flex-col items-center justify-center text-center`;
+
+            // Mise à jour de l'aperçu rapide de la lettre dépliée
+            const studioPaper = document.getElementById('studio-letter-paper');
+            studioPaper.className = `${cardState.paperClass} rounded-2xl p-5 sm:p-7 relative overflow-hidden shadow-2xl`;
+            document.getElementById('studio-letter-occasion').textContent = cardState.occasion;
+            document.getElementById('studio-letter-salutation').textContent = `${cardState.recipient},`;
+
+            const studioBody = document.getElementById('studio-letter-body');
+            studioBody.className = `${cardState.font} ${cardState.font === 'font-script' ? 'text-2xl sm:text-3xl' : 'text-base sm:text-lg'} leading-relaxed whitespace-pre-line mb-5 max-h-52 overflow-y-auto pr-1`;
+            studioBody.textContent = cardState.message;
+
+            document.getElementById('studio-letter-signature').textContent = cardState.sender;
+            document.getElementById('studio-letter-date').textContent = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function switchStudioMode(mode) {
+            studioMode = mode;
+            const tabEnv = document.getElementById('tab-sim-envelope');
+            const tabLet = document.getElementById('tab-sim-letter');
+            const stageEnv = document.getElementById('studio-envelope-stage');
+            const stageLet = document.getElementById('studio-letter-stage');
+            const actionBtn = document.getElementById('sim-action-btn');
+
+            if (mode === 'envelope') {
+                tabEnv.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500 text-white shadow transition";
+                tabLet.className = "px-3 py-1.5 rounded-lg text-xs font-medium text-rose-200/80 hover:text-white transition";
+                stageLet.classList.add('hidden');
+                stageEnv.classList.remove('hidden');
+                actionBtn.classList.remove('hidden');
+                resetStudioEnvelope();
+            } else {
+                tabLet.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500 text-white shadow transition";
+                tabEnv.className = "px-3 py-1.5 rounded-lg text-xs font-medium text-rose-200/80 hover:text-white transition";
+                stageEnv.classList.add('hidden');
+                stageLet.classList.remove('hidden');
+                actionBtn.classList.add('hidden');
+            }
+        }
+
+        function setStudioViewport(type) {
+            const container = document.getElementById('studio-viewport-container');
+            const deskBtn = document.getElementById('viewport-desktop-btn');
+            const mobBtn = document.getElementById('viewport-mobile-btn');
+
+            if (type === 'mobile') {
+                container.className = "sim-mobile-frame w-[300px] rounded-[2rem] border-4 border-slate-800 bg-black/50 p-3 shadow-2xl transition-all duration-500 flex flex-col items-center justify-center";
+                mobBtn.className = "px-2.5 py-1 rounded-lg text-xs bg-white/15 text-amber-200 font-medium transition";
+                deskBtn.className = "px-2.5 py-1 rounded-lg text-xs text-rose-200/70 hover:text-white transition";
+            } else {
+                container.className = "w-full transition-all duration-500 flex flex-col items-center justify-center";
+                deskBtn.className = "px-2.5 py-1 rounded-lg text-xs bg-white/15 text-amber-200 font-medium transition";
+                mobBtn.className = "px-2.5 py-1 rounded-lg text-xs text-rose-200/70 hover:text-white transition";
+            }
+        }
+
+        function triggerStudioSimulation() {
+            if (studioSimTimeout) clearTimeout(studioSimTimeout);
+
+            if (studioSimOpened) {
+                resetStudioEnvelope();
+                return;
+            }
+
+            studioSimOpened = true;
+            updateLiveStudioPreview();
+            playEnvelopeOpenSFX();
+            startRomanticMusic();
+
+            document.getElementById('sim-audio-stop-btn').classList.remove('hidden');
+            document.getElementById('sim-action-label').textContent = "Rejouer l'animation";
+            document.getElementById('sim-action-btn').querySelector('i').className = "fa-solid fa-rotate-right";
+
+            const env3d = document.getElementById('studio-envelope-3d');
+            env3d.classList.add('opened');
+            document.getElementById('studio-tap-hint').textContent = "Ouverture en cours...";
+
+            // Après l'ouverture 3D, afficher la lettre dépliée dans le studio
+            studioSimTimeout = setTimeout(() => {
+                document.getElementById('studio-envelope-stage').classList.add('hidden');
+                document.getElementById('studio-letter-stage').classList.remove('hidden');
+            }, 1350);
+        }
+
+        function resetStudioEnvelope() {
+            if (studioSimTimeout) clearTimeout(studioSimTimeout);
+            studioSimOpened = false;
+            document.getElementById('studio-envelope-3d').classList.remove('opened');
+            document.getElementById('studio-tap-hint').innerHTML = '<i class="fa-solid fa-hand-pointer text-amber-300"></i> Cliquez sur le sceau ou sur « Simuler l\'ouverture »';
+            document.getElementById('sim-action-label').textContent = "Simuler l'ouverture";
+            document.getElementById('sim-action-btn').querySelector('i').className = "fa-solid fa-play";
+
+            if (studioMode === 'envelope') {
+                document.getElementById('studio-letter-stage').classList.add('hidden');
+                document.getElementById('studio-envelope-stage').classList.remove('hidden');
+            }
+        }
+
+        // Sélecteurs de l'éditeur
+        function setOccasion(val) {
+            cardState.occasion = val;
+            syncControlsWithState();
+            updateLiveStudioPreview();
+        }
+
+        function setFont(fontClass) {
+            cardState.font = fontClass;
+            syncControlsWithState();
+            updateLiveStudioPreview();
+        }
+
+        function setEnvelopeColor(bodyColor, flapColor) {
+            cardState.envColor = bodyColor;
+            cardState.envFlapColor = flapColor;
+            syncControlsWithState();
+            updateLiveStudioPreview();
+        }
+
+        function setPaper(paperClass) {
+            cardState.paperClass = paperClass;
+            syncControlsWithState();
+            updateLiveStudioPreview();
+        }
+
+        function setSealColor(color) {
+            cardState.sealColor = color;
+            syncControlsWithState();
+            updateLiveStudioPreview();
+        }
+
+        function setSealIcon(icon) {
+            cardState.sealIcon = icon;
+            syncControlsWithState();
+            updateLiveStudioPreview();
+        }
+
+        function selectPresetMusic(type) {
+            cardState.musicType = type;
+            document.getElementById('audio-file-label').textContent = "Importer une chanson depuis mon téléphone...";
+            syncControlsWithState();
+        }
+
+        function generateInspiration() {
+            const textarea = document.getElementById('input-message');
+            const randomQuote = romanticQuotes[Math.floor(Math.random() * romanticQuotes.length)];
+            textarea.value = randomQuote;
+            updateLiveStudioPreview();
+            showToast("Inspiration poétique ajoutée ✨", "fa-sparkles");
+        }
+
+        // Synchroniser les valeurs du formulaire vers cardState
+        function syncFormToState() {
+            cardState.recipient = document.getElementById('input-recipient').value.trim() || "Mon Amour";
+            cardState.sender = document.getElementById('input-sender').value.trim() || "Quelqu'un qui t'aime";
+            cardState.message = document.getElementById('input-message').value.trim() || "Je pense fort à toi...";
+            cardState.sfxEnabled = document.getElementById('toggle-sfx').checked;
+            cardState.fadeInEnabled = document.getElementById('toggle-fadein').checked;
+        }
+
+        // ==========================================
+        // SYNTHÈSE SONORE (BRUITAGES & MÉLODIES)
+        // ==========================================
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Bruitage réaliste : sceau de cire qui craque + papier qui glisse
+        function playEnvelopeOpenSFX() {
+            if (!cardState.sfxEnabled) return;
+            try {
+                initAudioContext();
+                const now = audioCtx.currentTime;
+
+                // 1. Petit clic sec du sceau de cire qui se brise
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(320, now);
+                osc.frequency.exponentialRampToValueAtTime(75, now + 0.12);
+                gain.gain.setValueAtTime(0.35, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.13);
+
+                // 2. Froissement doux de papier (bruit blanc filtré)
+                const bufferSize = audioCtx.sampleRate * 0.85;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+
+                const whiteNoise = audioCtx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1100, now + 0.15);
+                filter.frequency.linearRampToValueAtTime(2200, now + 0.9);
+                filter.Q.value = 1.4;
+
+                const noiseGain = audioCtx.createGain();
+                noiseGain.gain.setValueAtTime(0.001, now + 0.15);
+                noiseGain.gain.linearRampToValueAtTime(0.16, now + 0.45);
+                noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+
+                whiteNoise.connect(filter);
+                filter.connect(noiseGain);
+                noiseGain.connect(audioCtx.destination);
+
+                whiteNoise.start(now + 0.15);
+                whiteNoise.stop(now + 0.98);
+            } catch (e) {
+                console.warn("Audio SFX non supporté:", e);
+            }
+        }
+
+        // Démarrer la musique romantique (fichier téléphone ou mélodie générée)
+        function startRomanticMusic() {
+            stopRomanticMusic();
+            isAudioPlaying = true;
+            updateAudioButtonUI(true);
+
+            if (cardState.musicType === 'custom' && cardState.customAudioUrl) {
+                if (cardState.fadeInEnabled) {
+                    customAudioEl.volume = 0;
+                    customAudioEl.play().then(() => {
+                        let vol = 0;
+                        const fade = setInterval(() => {
+                            if (vol < 0.85 && isAudioPlaying) {
+                                vol = Math.min(0.85, vol + 0.05);
+                                customAudioEl.volume = vol;
+                            } else {
+                                clearInterval(fade);
+                            }
+                        }, 120);
+                    }).catch(err => console.warn("Lecture audio bloquée:", err));
+                } else {
+                    customAudioEl.volume = 0.85;
+                    customAudioEl.play().catch(err => console.warn("Lecture audio bloquée:", err));
+                }
+                return;
+            }
+
+            // Sinon, synthèse d'une douce mélodie romantique en Web Audio API
+            initAudioContext();
+            const scales = {
+                musicbox: [523.25, 659.25, 783.99, 987.77, 1046.50, 783.99, 659.25, 587.33], // Arpège boîte à musique
+                piano: [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63],    // Piano doux
+                harp: [392.00, 493.88, 587.33, 739.99, 783.99, 987.77, 783.99, 587.33]      // Harpe céleste
+            };
+            const notes = scales[cardState.musicType] || scales.musicbox;
+            let step = 0;
+
+            const playNote = () => {
+                if (!isAudioPlaying) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = cardState.musicType === 'piano' ? 'triangle' : 'sine';
+                osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.09, now + 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.8);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 1.85);
+                step++;
+            };
+
+            playNote();
+            synthInterval = setInterval(playNote, 680);
+        }
+
+        function stopRomanticMusic() {
+            isAudioPlaying = false;
+            updateAudioButtonUI(false);
+            const studioStopBtn = document.getElementById('sim-audio-stop-btn');
+            if (studioStopBtn) studioStopBtn.classList.add('hidden');
+            if (synthInterval) {
+                clearInterval(synthInterval);
+                synthInterval = null;
+            }
+            if (!customAudioEl.paused) {
+                customAudioEl.pause();
+            }
+        }
+
+        function toggleAudioPlayback() {
+            if (isAudioPlaying) {
+                stopRomanticMusic();
+            } else {
+                startRomanticMusic();
+            }
+        }
+
+        function updateAudioButtonUI(playing) {
+            const btn = document.getElementById('audio-toggle-btn');
+            const icon = document.getElementById('audio-toggle-icon');
+            const text = document.getElementById('audio-status-text');
+            btn.classList.remove('hidden');
+
+            if (playing) {
+                icon.className = "fa-solid fa-volume-high text-amber-300 animate-pulse";
+                text.textContent = cardState.musicType === 'custom' ? "Votre musique" : "Mélodie douce";
+            } else {
+                icon.className = "fa-solid fa-volume-xmark text-rose-300/60";
+                text.textContent = "Son en pause";
+            }
+        }
+
+        // ==========================================
+        // TRANSITION VERS L'ENVELOPPE & ANIMATION
+        // ==========================================
+        function launchEnvelopeExperience() {
+            syncFormToState();
+
+            // Appliquer le style visuel à l'enveloppe et à la lettre
+            document.getElementById('env-back').style.backgroundColor = cardState.envColor;
+            document.getElementById('env-top-flap').style.backgroundColor = cardState.envFlapColor;
+            
+            const sealBtn = document.getElementById('wax-seal-btn');
+            sealBtn.style.backgroundColor = cardState.sealColor;
+            document.getElementById('wax-seal-icon').className = `fa-solid ${cardState.sealIcon} text-2xl text-amber-200/90 drop-shadow`;
+
+            document.getElementById('envelope-recipient-display').textContent = cardState.recipient;
+            document.getElementById('preview-mini-name').textContent = cardState.recipient;
+
+            const innerPreview = document.getElementById('env-inner-preview');
+            innerPreview.className = `inner-card-preview ${cardState.paperClass} p-4 flex flex-col items-center justify-center text-center`;
+
+            // Préparer la lettre finale
+            const letterPaper = document.getElementById('letter-paper');
+            letterPaper.className = `${cardState.paperClass} rounded-2xl sm:rounded-3xl p-7 sm:p-12 relative overflow-hidden`;
+
+            document.getElementById('letter-occasion-badge').textContent = cardState.occasion;
+            document.getElementById('letter-salutation').textContent = `${cardState.recipient},`;
+            
+            const bodyEl = document.getElementById('letter-body');
+            bodyEl.className = `${cardState.font} ${cardState.font === 'font-script' ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-2xl'} leading-relaxed whitespace-pre-line mb-8`;
+            bodyEl.textContent = cardState.message;
+
+            document.getElementById('letter-signature').textContent = cardState.sender;
+            const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('letter-date').textContent = today;
+
+            // Réinitialiser l'état d'ouverture
+            document.getElementById('envelope-3d').classList.remove('opened');
+            document.getElementById('envelope-stage').classList.remove('hidden', 'opacity-0', 'scale-90');
+            document.getElementById('letter-stage').classList.add('hidden', 'opacity-0', 'scale-95');
+            document.getElementById('tap-instruction').classList.remove('opacity-0');
+
+            // Basculer d'écran
+            document.getElementById('creator-view').classList.add('hidden');
+            document.body.classList.add('in-experience');
+            document.getElementById('experience-view').classList.remove('hidden');
+        }
+
+        function openEnvelopeAnimation() {
+            if (recipientMode) setTimeout(() => byId('recipient-cta').classList.remove('hidden'), 4200);
+            const env3d = document.getElementById('envelope-3d');
+            if (env3d.classList.contains('opened')) return;
+
+            // 1. Jouer le bruitage de cire et papier + lancer la musique
+            playEnvelopeOpenSFX();
+            startRomanticMusic();
+
+            registerOpen();
+
+            // 2. Déclencher l'ouverture 3D du rabat et le glissement de la carte
+            env3d.classList.add('opened');
+            document.getElementById('tap-instruction').classList.add('opacity-0');
+
+            // 3. Transition fluide vers la lettre dépliée en grand format
+            setTimeout(() => {
+                const envStage = document.getElementById('envelope-stage');
+                envStage.classList.add('opacity-0', 'scale-90');
+
+                setTimeout(() => {
+                    envStage.classList.add('hidden');
+                    const letterStage = document.getElementById('letter-stage');
+                    letterStage.classList.remove('hidden');
+                    
+                    // Petit délai pour déclencher la transition CSS
+                    requestAnimationFrame(() => {
+                        letterStage.classList.remove('opacity-0', 'scale-95');
+                        letterStage.classList.add('opacity-100', 'scale-100');
+                    });
+                }, 450);
+            }, 1250);
+        }
+
+        function returnToEditor() {
+            document.body.classList.remove('in-experience');
+            stopRomanticMusic();
+            document.getElementById('audio-toggle-btn').classList.add('hidden');
+            document.getElementById('experience-view').classList.add('hidden');
+            document.getElementById('creator-view').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // MES LETTRES (stockées sur l'appareil) & PARTAGE
+        // ==========================================
+        const MY_KEY = 'amd_my_cards_v1';
+        const fmtDate = (iso) => new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        const fmtDateLong = (iso) => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short' });
+        const siteUrl = (slug) => `${location.origin}/c/${slug}`;
+
+        function myCards() { try { const a = JSON.parse(localStorage.getItem(MY_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+        function storeMyCards(a) { try { localStorage.setItem(MY_KEY, JSON.stringify(a.slice(0, 60))); } catch (e) {} }
+        function rememberCard(slug, token, recipient) {
+            const a = myCards().filter(c => c.slug !== slug);
+            a.unshift({ slug, token, recipient: recipient || '', created: Date.now() });
+            storeMyCards(a);
+        }
+
+        function openShareModal(slug, token) {
+            const link = siteUrl(slug);
+            byId('share-link').value = link;
+            byId('share-manage').value = `${location.origin}/#gerer=${slug}.${token}`;
+            byId('share-wa').href = `https://wa.me/?text=${encodeURIComponent('💌 Une lettre t’attend : ' + link)}`;
+            byId('share-native').classList.toggle('hidden', !navigator.share);
+            openModal('share-modal');
+        }
+        function shareNative() {
+            navigator.share({ title: 'Une lettre t’attend', text: '💌 Une lettre t’attend', url: byId('share-link').value }).catch(() => {});
+        }
+
+        async function openMyCards() {
+            const list = byId('cards-list');
+            list.replaceChildren();
+            openModal('cards-modal');
+            const cards = myCards();
+            if (!cards.length) {
+                list.appendChild(el('p', 'text-sm text-rose-200/70 text-center py-6', "Aucune lettre envoyée depuis cet appareil. Dès que vous en créez une, son suivi apparaît ici."));
+                return;
+            }
+            const btnCls = 'px-3 py-1.5 rounded-lg text-xs bg-white/10 hover:bg-white/20 border border-white/15 text-rose-100 transition';
+            for (const c of cards) {
+                const row = el('div', 'rounded-2xl border border-white/10 bg-black/25 p-3');
+                const top = el('div', 'flex items-center justify-between gap-2');
+                top.appendChild(el('p', 'font-script text-2xl text-amber-100 truncate', c.recipient ? 'Pour ' + c.recipient : 'Lettre ' + c.slug.slice(0, 6)));
+                const stat = el('span', 'text-[11px] text-rose-200/70 shrink-0', '…');
+                top.appendChild(stat);
+                const acts = el('div', 'flex gap-2 mt-2');
+                const bCopy = el('button', btnCls, 'Copier le lien'); bCopy.type = 'button';
+                bCopy.onclick = () => copyText(siteUrl(c.slug));
+                const bDel = el('button', btnCls, 'Supprimer'); bDel.type = 'button';
+                bDel.onclick = () => deleteMyCard(c.slug);
+                acts.append(bCopy, bDel);
+                row.append(top, acts);
+                list.appendChild(row);
+                if (supabaseClient) {
+                    supabaseClient.rpc('get_card_stats', { p_slug: c.slug, p_token: c.token }).then(({ data }) => {
+                        const n = data && data.views_count;
+                        stat.textContent = !data ? 'Supprimée ou introuvable'
+                            : data.opened_at ? `Ouverte le ${fmtDate(data.opened_at)} · ${n} vue${n > 1 ? 's' : ''}` : 'Pas encore ouverte';
+                    });
+                }
+            }
+        }
+
+        async function deleteMyCard(slug) {
+            if (!confirm("Supprimer définitivement cette lettre ? Le lien ne fonctionnera plus.")) return;
+            const c = myCards().find(x => x.slug === slug);
+            try {
+                if (supabaseClient && c) await supabaseClient.rpc('delete_card', { p_slug: slug, p_token: c.token });
+                storeMyCards(myCards().filter(x => x.slug !== slug));
+                showToast("Lettre supprimée.", "fa-check");
+            } catch (e) { showToast("Suppression impossible pour le moment.", "fa-circle-exclamation"); }
+            openMyCards();
+        }
+
+        // ==========================================
+        // CRÉATION DU LIEN (Supabase via fonctions sécurisées)
+        // ==========================================
+        async function saveAndShareCard() {
+            syncFormToState();
+            if (byId('hp-field').value) return; // anti-robots
+
+            const pw = byId('opt-password').value;
+            const unlockVal = byId('opt-unlock').value;
+            const days = byId('opt-expiry').value;
+            const usesServerOptions = !!(pw || unlockVal || days);
+
+            if (unlockVal && new Date(unlockVal) <= new Date()) {
+                showToast("Choisissez une date d'ouverture dans le futur.", "fa-circle-exclamation"); return;
+            }
+            if (!supabaseClient) {
+                if (usesServerOptions || cardState.musicType === 'custom') {
+                    showToast("Serveur indisponible : mot de passe, date et musique importée nécessitent la connexion.", "fa-circle-exclamation"); return;
+                }
+                copyShareableLink(); return;
+            }
+
+            const btn = byId('save-cloud-btn'), label = byId('save-cloud-label');
+            btn.disabled = true; label.textContent = "Création…";
+            try {
+                let audioUrl = null;
+                if (cardState.musicType === 'custom' && cardState.customAudioFile) {
+                    const f = cardState.customAudioFile;
+                    if (!validAudioFile(f)) throw new Error('audio');
+                    const ext = audioExt(f).slice(0, 5) || 'mp3';
+                    const path = `${crypto.randomUUID()}.${ext}`;
+                    const { error: upErr } = await supabaseClient.storage.from('card-audio')
+                        .upload(path, f, { contentType: f.type || 'audio/mpeg', cacheControl: '31536000' });
+                    if (upErr) throw new Error('audio');
+                    audioUrl = supabaseClient.storage.from('card-audio').getPublicUrl(path).data.publicUrl;
+                }
+                const payload = {
+                    template_id: cardState.templateId, recipient: cardState.recipient, sender: cardState.sender,
+                    occasion: cardState.occasion, font: cardState.font, message: cardState.message,
+                    env_color: cardState.envColor, env_flap_color: cardState.envFlapColor, paper_class: cardState.paperClass,
+                    seal_color: cardState.sealColor, seal_icon: cardState.sealIcon,
+                    music_type: audioUrl ? 'custom' : (cardState.musicType === 'custom' ? 'musicbox' : cardState.musicType),
+                    custom_audio_url: audioUrl, sfx_enabled: cardState.sfxEnabled, fade_in_enabled: cardState.fadeInEnabled,
+                    particles: cardState.particles, password: pw || null,
+                    unlock_at: unlockVal ? new Date(unlockVal).toISOString() : null,
+                    expires_days: days ? parseInt(days, 10) : null
+                };
+                const { data, error } = await supabaseClient.rpc('create_card', { p: payload });
+                if (error || !data || !data.slug) throw error || new Error('create');
+                rememberCard(data.slug, data.edit_token, cardState.recipient);
+                openShareModal(data.slug, data.edit_token);
+            } catch (err) {
+                console.error("Création impossible:", err);
+                const msg = String((err && err.message) || '');
+                showToast(
+                    msg === 'audio' ? "La musique n'a pas pu être envoyée (audio, 5 Mo maximum)."
+                    : msg.includes('rate_limited') ? "Trop de lettres créées en peu de temps. Réessayez dans une heure."
+                    : "Création impossible. Vérifiez votre connexion et réessayez.", "fa-circle-exclamation");
+            } finally {
+                btn.disabled = false; label.textContent = "Créer le lien & Envoyer";
+            }
+        }
+
+        // Lien autonome (sans serveur) : le message voyage dans l'adresse
+        function copyShareableLink() {
+            syncFormToState();
+            const payload = {
+                r: cardState.recipient, s: cardState.sender, o: cardState.occasion, f: cardState.font, m: cardState.message,
+                ec: cardState.envColor, ef: cardState.envFlapColor, p: cardState.paperClass, sc: cardState.sealColor,
+                si: cardState.sealIcon, mu: cardState.musicType === 'custom' ? 'musicbox' : cardState.musicType, pt: cardState.particles
+            };
+            try {
+                const url = `${location.origin}/#carte=${btoa(encodeURIComponent(JSON.stringify(payload)))}`;
+                copyText(url, url.length > 1800 ? "Lien copié, mais long : certaines messageries pourraient le couper." : "Lien copié ! Prêt à envoyer ❤️");
+            } catch (e) { showToast("Impossible de générer le lien.", "fa-circle-exclamation"); }
+        }
+
+        // ==========================================
+        // MODE DESTINATAIRE
+        // ==========================================
+        function enterRecipientMode() { recipientMode = true; document.body.classList.add('recipient-mode'); }
+
+        function showNotice(icon, title, text, withPw) {
+            byId('notice-icon').textContent = icon;
+            byId('notice-title').textContent = title;
+            byId('notice-text').textContent = text || '';
+            byId('notice-pw').classList.toggle('hidden', !withPw);
+            byId('notice-view').classList.remove('hidden');
+            if (withPw) setTimeout(() => byId('notice-pw-input').focus(), 60);
+        }
+        function hideNotice() { byId('notice-view').classList.add('hidden'); }
+        function submitPassword() { const v = byId('notice-pw-input').value; if (v && pendingSlug) fetchCard(pendingSlug, v); }
+
+        async function fetchCard(slug, pw) {
+            pendingSlug = slug;
+            showNotice('💌', 'Ouverture de votre lettre…', '');
+            let res;
+            try {
+                const { data, error } = await supabaseClient.rpc('get_card', { p_slug: slug, p_password: pw || null });
+                if (error) throw error;
+                res = data;
+            } catch (e) {
+                return showNotice('📡', 'Connexion impossible', 'Vérifiez votre connexion internet puis rechargez la page.');
+            }
+            switch (res && res.status) {
+                case 'ok': hideNotice(); currentSharedSlug = slug; applyCardData(res.card); launchEnvelopeExperience(); break;
+                case 'password_required': showNotice('🔒', 'Cette lettre est protégée', "Entrez le mot de passe que l'expéditeur vous a communiqué.", true); break;
+                case 'wrong_password': byId('notice-pw-input').value = ''; showNotice('🔒', 'Mot de passe incorrect', 'Vérifiez-le et réessayez.', true); break;
+                case 'too_many': showNotice('⏳', 'Trop d’essais', 'Patientez quelques minutes avant de réessayer.'); break;
+                case 'locked': showNotice('🎁', 'Patience… la surprise approche', `Cette lettre pourra être ouverte le ${fmtDateLong(res.unlock_at)}.`); break;
+                default: showNotice('💔', 'Cette lettre n’existe plus', 'Elle a expiré ou a été supprimée par son auteur.');
+            }
+        }
+
+        // Compte une ouverture réelle, une seule fois par session, jamais pour l'expéditeur
+        function registerOpen() {
+            if (!supabaseClient || !currentSharedSlug) return;
+            if (myCards().some(c => c.slug === currentSharedSlug)) return;
+            const k = 'amd_open_' + currentSharedSlug;
+            try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+            supabaseClient.rpc('register_open', { p_slug: currentSharedSlug }).then(() => {});
+        }
+
+        function cardSlugFromUrl() {
+            const m = location.pathname.match(/^\/c\/([A-Za-z0-9_-]{6,40})\/?$/);
+            return m ? m[1] : new URLSearchParams(location.search).get('c');
+        }
+
+        async function loadSharedCardFromUrl() {
+            // Lien de suivi privé : #gerer=slug.jeton
+            const g = location.hash.match(/^#gerer=([A-Za-z0-9_-]{6,40})\.([0-9a-f]{20,64})$/);
+            if (g) { rememberCard(g[1], g[2], ''); history.replaceState(null, '', location.pathname); openMyCards(); return; }
+
+            const slug = cardSlugFromUrl();
+            if (slug && /^[A-Za-z0-9_-]{6,40}$/.test(slug)) {
+                enterRecipientMode();
+                if (!supabaseClient) return showNotice('📡', 'Connexion impossible', 'Le service est momentanément indisponible. Rechargez la page.');
+                return fetchCard(slug, null);
+            }
+
+            // Ancien format autonome : #carte=...
+            const h = location.hash.match(/^#carte=(.+)$/);
+            if (!h) return;
+            enterRecipientMode();
+            try {
+                const d = JSON.parse(decodeURIComponent(atob(h[1])));
+                applyCardData({
+                    recipient: d.r, sender: d.s, occasion: d.o, font: d.f, message: d.m, env_color: d.ec, env_flap_color: d.ef,
+                    paper_class: d.p, seal_color: d.sc, seal_icon: d.si, music_type: d.mu, particles: d.pt
+                });
+                launchEnvelopeExperience();
+            } catch (e) {
+                showNotice('💔', 'Lien invalide', "Ce lien semble incomplet. Demandez à son auteur de vous le renvoyer.");
+            }
+        }
+    </script>
+
+</body></html>
