@@ -251,6 +251,15 @@
             transform: translateX(-50%) translateY(-130px);
         }
 
+        /* La carte intérieure reste cachée tant que l'enveloppe est fermée */
+        .envelope-wrapper .inner-card-preview {
+            opacity: 0;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, opacity 0.3s ease 0.4s;
+        }
+        .envelope-wrapper.opened .inner-card-preview { opacity: 1; }
+        #envelope-recipient-display { line-height: 1.35; }
+        @media (max-width: 639px) { #env-back > .z-20 { bottom: 6px; } }
+
         /* Pétales flottants en arrière-plan */
         .petal {
             position: fixed;
@@ -281,7 +290,15 @@
 
         :focus-visible { outline: 2px solid #fcd34d; outline-offset: 2px; }
         .recipient-mode #creator-view, .recipient-mode #back-btn { display: none !important; }
-        .recipient-mode #letter-stage { padding-bottom: 7rem; }
+        /* Longues lettres : la page défile depuis le début, rien n'est coupé */
+        #envelope-stage, #letter-stage { flex-shrink: 0; }
+        #letter-body, #letter-salutation, #letter-signature,
+        #studio-letter-body, #studio-letter-salutation, #studio-letter-signature { overflow-wrap: anywhere; }
+        #letter-signature, #studio-letter-signature { max-width: 100%; }
+        #letter-body.long-letter { font-size: 1.25rem; line-height: 1.7; }
+        #letter-body.long-letter.font-script { font-size: 1.6rem; line-height: 1.5; }
+        /* Nom très long : une seule ligne sur l'enveloppe */
+        #envelope-recipient-display, #preview-mini-name, #studio-preview-mini-name { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         @media (prefers-reduced-motion: reduce) {
             *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
             .petal { display: none; }
@@ -821,7 +838,7 @@
     <!-- ========================================================== -->
     <!-- VUE 2 : EXPÉRIENCE D'OUVERTURE EN PLEIN ÉCRAN (DESTINATAIRE)-->
     <!-- ========================================================== -->
-    <div id="experience-view" class="hidden fixed inset-0 z-30 flex flex-col items-center justify-center p-4 overflow-y-auto bg-black/40 backdrop-blur-sm">
+    <div id="experience-view" class="hidden fixed inset-0 z-30 flex flex-col items-center p-4 overflow-y-auto bg-black/40 backdrop-blur-sm">
         
         <!-- Barre supérieure discrète (Contrôle audio & Retour) -->
         <div class="fixed top-4 left-4 right-4 z-40 flex items-center justify-between max-w-3xl mx-auto">
@@ -833,10 +850,6 @@
             <button type="button" id="audio-toggle-btn" aria-label="Couper le son" title="Couper le son" onclick="toggleAudioPlayback()" class="hidden w-10 h-10 justify-center rounded-full bg-rose-950/80 hover:bg-rose-900/90 backdrop-blur-md border border-rose-400/30 text-rose-100 text-xs flex items-center gap-2 transition shadow-lg">
                 <i id="audio-toggle-icon" class="fa-solid fa-volume-high text-amber-300 animate-pulse"></i>
             </button>
-        </div>
-
-        <div id="recipient-cta" class="hidden fixed bottom-4 inset-x-0 z-40 flex flex-col items-center gap-1.5 pointer-events-none">
-            <a href="/" class="pointer-events-auto px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white text-xs font-semibold shadow-lg"><i class="fa-solid fa-feather-pointed mr-1"></i> Écrire ma propre lettre</a>
         </div>
 
         <!-- ÉTAPE A : L'ENVELOPPE SCELLÉE EN 3D -->
@@ -912,6 +925,10 @@
                         </p>
                     </div>
                 </div>
+            </div>
+        
+            <div id="recipient-cta" class="hidden flex flex-col items-center mt-6">
+                <a href="/" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white text-xs font-semibold shadow-lg"><i class="fa-solid fa-feather-pointed mr-1"></i> Écrire ma propre lettre</a>
             </div>
         </div>
 
@@ -1714,6 +1731,7 @@
             const bodyEl = document.getElementById('letter-body');
             bodyEl.className = `${cardState.font} ${cardState.font === 'font-script' ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-2xl'} leading-relaxed whitespace-pre-line mb-8`;
             bodyEl.textContent = cardState.message;
+            bodyEl.classList.toggle('long-letter', cardState.message.length > 600);
 
             document.getElementById('letter-signature').textContent = cardState.sender;
             const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -1729,6 +1747,8 @@
             document.getElementById('creator-view').classList.add('hidden');
             document.body.classList.add('in-experience');
             document.getElementById('experience-view').classList.remove('hidden');
+            byId('recipient-cta').classList.add('hidden');
+            byId('experience-view').scrollTop = 0;
         }
 
         function openEnvelopeAnimation() {
@@ -1755,6 +1775,7 @@
                     envStage.classList.add('hidden');
                     const letterStage = document.getElementById('letter-stage');
                     letterStage.classList.remove('hidden');
+                    byId('experience-view').scrollTop = 0;
                     
                     // Petit délai pour déclencher la transition CSS
                     requestAnimationFrame(() => {
